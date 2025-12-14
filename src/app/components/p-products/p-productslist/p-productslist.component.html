@@ -1,0 +1,64 @@
+<div class="container-fluid ">    
+    <div class=" d-flex bg-info p-2 text-white justify-content-between">
+        <div class="">
+            <h3>Products with Pictures - Management</h3>
+        </div>
+        <div class="">
+            <button class="btn btn-warning" [routerLink]="['/p-products/new']" >Add P-Product</button>
+        </div>
+    </div>    
+
+<div class="d-flex flex-wrap border border-warning ">
+    
+@for (product of productsList ; track $index) 
+{        
+        <div class="card m-2" >
+          <!-- carsoul-->
+          <div>
+            <div id="demo" class="carousel slide" data-bs-ride="carousel">
+              <div class=" carousel-indicators">
+            <!-- Indicators/dots -->
+                @for(progudctImage of product.productImages ; track progudctImage.id; let j = $index) 
+                {    
+                  <button type="button" data-bs-target="#demo" attr.data-bs-slide-to="{{j}}" class="{{j === 0 ? 'active' : ''}}"></button>
+                }   
+              </div>
+  
+  <!-- The slideshow/carousel -->
+            <div class="carousel-inner">
+              @for( productImage of product.productImages ; track productImage.id; let k = $index) 
+              {    
+                <div class="carousel-item {{k === 0 ? 'active' : ''}}">
+                  <img  [src] = "productImage.imageUrl"    alt="Image {{k+1}}" class="d-block" style="width: 250px; height:300px;">
+                </div>
+              }     
+            </div>
+  
+  <!-- Left and right controls/icons -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#demo" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+
+          </div>
+           <!-- <img class="card-img-top" src = "data:{{product.pictureContentType}};base64,{{product.picture}}"  alt="Card image" style="height:300px; width:275px;" >-->
+            <div class="card-body">
+              <h4 class="card-title text-wrap">{{(product.productName).substring(0,35)}}</h4>
+              <p class="card-text">{{product.description}}</p>
+              <div class="d-flex justify-content-around">
+                <button class="btn btn-primary" [routerLink]="[`/p-products/edit/${product.id}`]" >Edit</button>
+                <a href="#" class="btn btn-primary">Detail</a>
+              </div>              
+            </div>
+        </div>
+}
+  </div>
+</div>
+
+
+
+

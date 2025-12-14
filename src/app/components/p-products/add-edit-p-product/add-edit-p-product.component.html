@@ -1,0 +1,75 @@
+
+<div class="col-sm-8 offset-2" >
+    <h2 class="text-center bg-primary text-white p-2">Add/Edit Product with Pictures</h2>
+
+     <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+            <div class="row mb-3 mt-2">
+              <div class="col-sm-6">
+                <input type="text" class="form-control" readonly="true" id="id"  formControlName="id" name="id">
+                <div class="mb-3 mt-2">
+                  <label for="name" class="form-label">Product Name : </label>
+                  <input type="text" class="form-control" id="name" placeholder="Enter Product name" formControlName="productName" name="productName">
+                </div>
+                <div class="  mb-3 mt-2">               
+                    <label for="description" class="form-label">Description : </label>
+                    <input type="text" class="form-control" id="description" placeholder="Enter Product description " formControlName="description" name="description">
+                </div> 
+              </div> 
+              <div class="col-sm-6">                                      
+                    <div class="mb-3 mt-2">                                     
+                      <img class="card-img-top" src = "data:{{'image/jpeg'}};base64,{{selectedPicture}}"  alt="Card image" style="width:250px; height:300px;">
+                    </div>
+                    <div class="mb-3 mt-2">                                     
+                      <input type="file" class="form-control" id="Image"  name="Image" (change)="onFileSelected($event)">
+                    </div>                    
+                    <div class="  mb-3 mt-2">               
+                    <label for="pictureFileName" class="form-label">Picture File Name:</label>
+                    <input type="text" readonly="true" class="form-control" id="pictureFileName"  formControlName="pictureFileName" name="pictureFileName">
+                </div> 
+                <div class="  mb-3 mt-2">               
+                    <label for="pictureContentType" class="form-label">Picture Content Type:</label>
+                    <input type="text" readonly="true" class="form-control" id="pictureContentType"  formControlName="pictureContentType" name="pictureContentType">
+                </div> 
+                </div>      
+                <!-- More Product Pictures Section-->
+                    <div>
+        <h2 class="text-center bg-primary text-white p-2">Product Images</h2>
+        <div formArrayName="imagesFormGroupsArray" class="border border-primary d-flex flex-row p-3 mb-3">
+          
+          <div *ngFor="let imageFormGroup of imagesFormGroupsArray.controls; let i = index" class="border-warning ">
+
+            <!--@for(auth of authors.controls; track $index ){-->
+
+                <div [formGroupName]="i" class=" border d-flex flex-column m-2 p-2">
+                    <div class="mb-3 mt-2">   
+                      <img class="card-img-top" src = "data:{{'image/jpeg'}};base64,{{selectedImagesArray[i]}}"  alt="Card image" style="width:150px; height:200px;">                     
+                       <img class="card-img-top" [src] = "this.selectedImagesArray[i]"   alt="Card image" style="width:150px; height:200px;">                     
+                    </div>
+
+                    <div class="mb-2 mt-2   p-2">                                     
+                      <input type="file" class="form-control"  (change)="onFileSelected1($event, i)">
+                      <input type="text" class="form-control"  formControlName="fileName" >
+                    </div>                         
+                     <div  >
+                        <div class="form-field me-2 " >                
+                        <button type="button"  mat-raised-button="filled" color="primary"   (click)="deleteImage(i)" ><mat-icon>delete</mat-icon> index : {{i}}</button>                                                                
+                        </div>                     
+                    </div>
+                    
+                                                            
+                </div>                 
+           <!-- }   -->
+            </div>         
+        </div>
+        <button type="button" class="mb-3" mat-button="filled" color="primary" (click)="addImageFormGroup()" ><mat-icon>add_circle</mat-icon></button>     
+ 
+    </div>
+
+              </div>                                                             
+             <div class="modal-footer">
+                <button type="submit" [disabled]="this.productForm.invalid"  class="btn btn-primary me-2">Save</button>
+                <button type="button" class="btn btn-danger me-2" >Reset</button>
+            </div>
+          </form>
+
+</div>

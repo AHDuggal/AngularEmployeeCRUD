@@ -1,0 +1,135 @@
+
+<div class="col-sm-8 offset-sm-2">
+<h2 class="text-center bg-primary text-white p-2">Add Book Details</h2>
+<form [formGroup]="bookFormGroup" (ngSubmit)="onSubmit()" >
+  <input type="number" formControlName="id" readonly>
+  <mat-form-field   class="form-field-width">
+    <mat-label>Title</mat-label>
+    <input type="text" matInput formControlName="title"    placeholder="Enter book title">
+    @if (bookFormGroup.get('title')?.hasError('minlength')) {
+      <mat-error>Title must be atleast 5 character.</mat-error>
+    } 
+    @if (bookFormGroup.get('title')?.hasError('required')) {
+      <mat-error>Title is <strong>required</strong></mat-error>
+    }
+    <mat-icon matSuffix>title</mat-icon>    
+  </mat-form-field>
+
+   <mat-form-field   class="form-field-width">
+    <mat-label>No of Pages </mat-label> 
+    <input type="number" matInput formControlName="totalPages" placeholder="Enter no of pages">
+    @if (bookFormGroup.get('totalPages')?.hasError('min')) {
+      <mat-error>No of Pages must be greater then 10.</mat-error>
+    } 
+    @if (bookFormGroup.get('totalPages')?.hasError('required')) {
+      <mat-error>No of Pages is <strong>required</strong> field.</mat-error>
+    }
+    <mat-icon matSuffix>123</mat-icon>    
+  </mat-form-field>
+
+ 
+<div class="mb-3 mt-3">
+    <mat-slide-toggle formControlName="isPublished">Is Published ?</mat-slide-toggle>
+</div>
+ 
+<mat-form-field class="form-field-width">
+  <mat-label>Choose a date</mat-label>
+  <input matInput [matDatepicker]="picker" formControlName="publishedDate" >
+  <mat-hint>MM/DD/YYYY</mat-hint>
+  <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+  <mat-datepicker #picker ></mat-datepicker>
+   @if (bookFormGroup.get('publishedDate')?.hasError('required')) {
+      <mat-error>Published date is required field.</mat-error>
+    } 
+</mat-form-field>
+
+  <div class="row" formGroupName = "price">
+    <div class="col-sm-6">
+        <mat-form-field   class="form-field-width">
+            <mat-label>Currency Code </mat-label> 
+            <mat-select    formControlName="currencyCode" >
+                @for (cCode of cCodes; track cCode) {
+            <mat-option [value]="cCode.value">{{cCode.viewValue}}</mat-option>
+                }
+        </mat-select>    
+        @if (bookFormGroup.get('price')?.get('currencyCode')?.hasError('required')) {
+        <mat-error>Currency Code is <strong>required</strong> field.</mat-error>
+        }
+        <mat-icon matSuffix>title</mat-icon>    
+        </mat-form-field>
+    </div>
+
+    <div class="col-sm-6">
+        <mat-form-field   class="form-field-width">
+            <mat-label>Price </mat-label> 
+            <input type="number" matInput formControlName ="bookPrice" placeholder="Enter book price.">
+            @if (bookFormGroup.get('bookPrice')?.hasError('min')) {
+            <mat-error>Price must be greater than 10</mat-error>
+            } 
+            @if (bookFormGroup.get('price')?.get('bookPrice')?.hasError('required')) {
+            <mat-error>Price is <strong>required</strong> field.</mat-error>
+            }
+            <mat-icon matSuffix>attach_money</mat-icon>    
+        </mat-form-field>
+
+    </div>
+  </div>  
+
+  <div>
+        <h2 class="text-center bg-primary text-white p-2">Books Authors</h2>
+        <div formArrayName="authors">
+          <div *ngFor="let auth of authors.controls; let i = index">
+            <!--@for(auth of authors.controls; track $index ){-->
+                <div class="row" [formGroupName]="i">
+                    <div class="col-sm-1">
+                       <div class="form-field mt-2">                                        
+                      <input type="text" class="form-control"  formControlName="id" readonly>       
+                       </div>                           
+                    </div>
+                     
+                     <div class="col-sm-5" >
+                        <div class="form-field mt-2">                                        
+                        <input type="text" class="form-control"  formControlName="name" >                                  
+                    </div>
+                    </div>
+                    <div class="col-sm-5" >
+                        <div class="form-field mt-2 " >                                          
+                          <input type="text" class="form-control"  formControlName="address" >                                                          
+                        </div>                     
+                    </div>
+                     <div class="col-sm-1" >
+                        <div class="form-field mt-2 me-2 " >                
+                        <button type="button"  mat-button="filled" color="primary" [disabled]="this.disableDelete"  (click)="RemoveAuthor(i)" ><mat-icon>delete</mat-icon> index : {{i}}</button>                                                                
+                        </div>                     
+                    </div>
+                    
+                                                            
+                </div>                 
+           <!-- }   -->
+            </div>         
+        </div>
+        <button type="button" class="mb-3" mat-button="filled" color="primary" (click)="addAuthors()" ><mat-icon>add_circle</mat-icon></button>     
+ 
+    </div>
+                    
+  <div class="border text-end">
+    <button type="submit" mat-raised-button ="filled" color="primary" class="me-3">Save</button> 
+    <button type="button" class="me-5" mat-raised-button="filled" (click) ="this.bookFormGroup.reset()" >Reset</button>    
+  </div>
+
+</form>
+
+<p>{{this.bookFormGroup.value | json}}</p>
+ 
+</div>
+
+
+
+
+
+
+ 
+
+    
+
+  

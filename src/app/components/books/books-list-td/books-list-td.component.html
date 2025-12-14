@@ -1,0 +1,55 @@
+
+<div class="container-fluid">    
+    <div class="row p-2 bg-info text-white">
+        <div class="col-sm-9 ">
+            <h3>Books Management using Template Driven Forms</h3>
+        </div>
+        <div class="col-sm-3 text-end">
+            
+             <button mat-button  class="me-2" [routerLink]="['/booksTD/NewTD']">New Book</button>
+             <button class="btn btn-warning me-2" [routerLink]="['/booksTD/NewTD']" >New Book TD</button>
+            
+        </div>
+    </div>    
+
+    <div class="row p-2">
+        <div class="col-sm-12 table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Pages </th>
+                        <th>Price</th>
+                        <th>Currency Code</th>
+                        <th>Author Name </th>                                              
+                        <th>Actions TD</th>
+                         <th>Actions R</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @for(book of booksList; track $index){
+                    <tr >
+                        <td>{{book.id}}</td>
+                        <td>{{book.title}}</td>
+                        <td>{{book.totalPages}}</td>
+                        <td>{{book.bookPrice}}</td>
+                        <td>{{book.currencyCode}}</td>                        
+                        <td>{{book.author}}</td>                                                
+                        <td>{{book.isPublished}}</td>                                                
+                        <td>{{book.publishedDate}}</td>                                                
+                        <td class="text-center">
+
+                            <a class="btn btn-md btn-primary me-2" [routerLink]="[`/booksTD/EditTD/${book.id}`]">Edit-TD</a> ||
+                            <a class="btn btn-md btn-primary " [routerLink]="[`/booksTD/DeleteTD/${book.id}`]">Delete-TD</a>                                                    
+                        </td>                   
+                       <!-- <td class="text-center">
+                            <a class="btn btn-md btn-primary me-2" [routerLink]="['/books/Edit/1']">Edit-R</a> ||
+                            <a class="btn btn-md btn-primary " [routerLink]="['/books/Delete/1']">Delete-R</a>                                                    
+                        </td>                       -->
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>      
+</div>

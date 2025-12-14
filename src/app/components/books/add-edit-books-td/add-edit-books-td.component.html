@@ -1,0 +1,68 @@
+<div class="row">
+    <div class="col-sm-8 offset-sm-2">
+        <form #myBookForm = "ngForm" (ngSubmit)="onSubmit(myBookForm)">
+              <input type="text" hidden class="form-control" readonly name="id" required="" [(ngModel)]="book.id"  #idField="ngModel" >
+            <div class="form-group mb-3 mt-3">
+                <label for="email" class="form-label">Book Title:</label>
+                <input type="text" class="form-control" placeholder="Enter Book Title" name="title" required="" [(ngModel)]="book.title"  #nameField="ngModel" >
+                <div *ngIf="nameField.invalid && (nameField.dirty || nameField.touched)" class="alert alert-danger">
+      Name is required.
+    </div>
+            </div>
+            <div class="mb-3 mt-3">
+                <label for="totalPages" class="form-label">Total Pages:</label>               
+                <input type="number" class="form-control" placeholder="Enter Pages"  name="totalPages" required="" [(ngModel)]="book.totalPages"  #pagesField="ngModel" >
+                <div *ngIf="pagesField.invalid && (pagesField.dirty || pagesField.touched)" class="alert alert-danger">
+      Total Pages field is required.
+    </div>
+            </div>
+            
+            <div class="form-check mb-3 mt-3">                
+                <input type="checkbox" class="form-check-input"  name="isPpblished" [(ngModel)]="book.isPublished" >               
+                <label for="author" class="form-label">Is isPublished ?</label>               
+            </div>
+
+            <div class="mb-3 mt-3">                
+                <label for="totalPages" class="form-label">Published Date :</label>               
+                <input type="datetime" class="form-control"  name="publishedDate" [(ngModel)]="book.publishedDate" >               
+                
+            </div>
+
+
+            <div class="row">
+                <div class="col-sm-6 mb-3 mt-3">
+                    <label for="Currency Code" class="form-label">Currency Code:</label>
+                    <input type="text" class="form-control" required  placeholder="Enter currency code  " [(ngModel)]="book.currencyCode" name="currencyCode" #cField="ngModel">
+                     <div *ngIf="cField.invalid && (cField.dirty || cField.touched)" class="alert alert-danger">
+                    Currency code is required field.
+                    </div>
+                </div>
+                <div class="col-sm-6 mb-3 mt-3">
+                    <label  class="form-label">Price:</label>
+                    <input type="text" class="form-control" id="bookPrice" placeholder="Enter price" required [(ngModel)]="book.bookPrice" name="price" #priceField="ngModel">
+                    <div *ngIf="priceField.invalid && (priceField.dirty || priceField.touched)" class="alert alert-danger">
+                    Price is required field.
+                    </div>
+                </div>
+            </div>
+             <div class="mb-3 mt-3">
+                <label for="author" class="form-label">Author :</label>               
+                <input type="text" class="form-control" placeholder="Enter Author name"  name="author" required [(ngModel)]="book.author"  #authorField="ngModel" >
+                <div *ngIf="authorField.invalid && (authorField.dirty || authorField.touched)" class="alert alert-danger">
+                 Author field name is required.
+            </div>                       
+            </div>
+                        
+            <div>
+                <button type="submit" [disabled]="myBookForm.invalid"  class="btn btn-primary btn-md me-2">Save</button>
+                <button type="button" (click)="myBookForm.reset()" class="btn btn-primary btn-md me-2">Reset</button>
+                <button type="button" class="btn btn-primary btn-md" [routerLink]="[`/booksTD`]">Books List</button>
+            </div>
+        </form>
+
+    <p>Form Valid: {{ myBookForm.value | json }}</p>
+     <p>Form Valid: {{ myBookForm.valid | json }}</p>
+    <p>Form Submitted: {{ myBookForm.submitted }}</p>
+
+    </div>
+</div>
